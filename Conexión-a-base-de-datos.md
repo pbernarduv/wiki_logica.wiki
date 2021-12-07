@@ -30,7 +30,7 @@ Que corresponde a la última actualización del templateLogica v2.2.3 basado en 
 
 Actualmente todo desarrollo debe ser hecho con la versión 14.17.0 de [Node JS](https://nodejs.org/es/), lo que nos permite una mejora en la forma de construir nuestro código a nivel de lógica pues podemos evitar el uso de `callbacks`, esto en ocasiones se convierte en un problema para la visualización y mantención del código. Ahora usando Node v14 podemos mejorar este punto usando `async y await`.
 
-
+![sfsdfsd](https://cdn.exceltotal.com/wp-content/uploads/2012/02/la-funcion-caracter-en-excel-01.png)
 
 
 --------.
