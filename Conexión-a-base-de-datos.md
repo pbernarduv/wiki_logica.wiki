@@ -1,5 +1,31 @@
 Los `backend lógicas` son los únicos servicios autorizados para hacer conexión a base de datos a través del motor `SQL`. Para ello, el servicios debe poseer la librería `mssql` declarada "dependencies" de package.json .
 
+En la actualidad hay dos versiones en uso de esta librería que son:
+
+```js
+// package.json
+...
+"dependencies": {
+    "mssql": "^3.3.0",
+},
+...
+```
+
+y
+
+```js
+// package.json
+...
+"dependencies": {
+    "mssql": "^7.1.3",
+},
+...
+```
+
+
+
+Los `backend lógicas` son los únicos servicios autorizados para hacer conexión a base de datos a través del motor `SQL`. Para ello, el servicios debe poseer la librería `mssql` declarada "dependencies" de package.json .
+
 ```js
 // package.json
 ...
