@@ -1,6 +1,6 @@
-Los `backend lógicas` son los únicos servicios autorizados para hacer conexión a base de datos a través del motor `SQL`. Para ello, el servicios debe poseer la librería `mssql` declarada "dependencies" de package.json .
+Los `backend lógicas` son los únicos servicios autorizados para conectarse a las bases de datos del motor `SQL Server`. Para ello, se debe declarar en el archivo _package.json_ de cada componente de lógica la librería [mssql](https://github.com/tediousjs/node-mssql) en la sección "dependencies".
 
-En la actualidad hay dos versiones en uso de esta librería los cuales son:
+En la actualidad existen dos versiones en uso de esta librería en nuestras componentes de lógica, las cuales son:
 
 ```js
 // package.json
@@ -11,7 +11,9 @@ En la actualidad hay dos versiones en uso de esta librería los cuales son:
 ...
 ```
 
-y
+Que corresponde a las lógicas construidas con el templateLogica cuando se utilizaba las versiones 6.10.x o 10.15.x de [Node JS](https://nodejs.org/es/).
+
+y la segunda
 
 ```js
 // package.json
@@ -21,6 +23,21 @@ y
 },
 ...
 ```
+Que corresponde a la última actualización del templateLogica v2.2.3 basado en [Node JS](https://nodejs.org/es/) v 14.17.0.
+
+
+
+
+Actualmente todo desarrollo debe ser hecho con la versión 14.17.0 de [Node JS](https://nodejs.org/es/), lo que nos permite una mejora en la manera de construir nuestro código a nivel de la lógica pues podemos evitar el uso de `callbacks`, que en ocasiones se convierten en problemas para la visualización y mantención, esto lo podemos solucionar ahora usando `async y await`.
+
+
+
+
+--------.
+
+
+
+
 
 
 
