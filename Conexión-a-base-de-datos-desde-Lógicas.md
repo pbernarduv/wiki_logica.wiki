@@ -1,5 +1,5 @@
 # Un poco de historia...
-Hasta octubre del 2021, las máquinas de lógica de producción contaban con la versión 6.10.3 de [Node JS](https://nodejs.org/es/), lo que implicaba que nuestros códigos no permitían el uso de las mejoras que existen en la actualidad pues no eran soportadas, dentro de las mejoras disponibles en la actualidad está el uso de `async y await` evitando el uso de `callbacks`, esto en ocasiones se convierte en un problema para la visualización y mantención del código, tal como se muestra en la imagen posterior.
+Hasta octubre de 2021, las máquinas de lógica de producción contaban con la versión 6.10.3 de [Node JS](https://nodejs.org/es/), lo que implicaba que nuestros códigos no permitían el uso de las mejoras que existen en la actualidad pues no eran soportadas, dentro de las mejoras disponibles en la actualidad está el uso de `async y await` evitando el uso de `callbacks`, esto en ocasiones se convierte en un problema para la visualización y mantención del código, tal como se muestra en la imagen posterior.
 
 <img src="https://lh3.googleusercontent.com/z2leth4Twnfv-BsbJaMzVoX7gqYytaBl6wR97Vo1VUSA-Dhvy1MzFOTdTcEJfeUD0CUxIB2g7TB_4jTdvw=w600-h450-rw">
 
@@ -38,7 +38,7 @@ y la segunda
 ```
 Que corresponde a la última actualización del templateLogica v2.2.3 basado en [Node JS](https://nodejs.org/es/) v 14.17.0.
 
-
+Debido a la diferencia en las versiones de la librería existen dos formas de `leer` los resultados desde la base de datos, los cuales se explican a continuación para cada versión de [mssql](https://github.com/tediousjs/node-mssql)
 # Llamadas a procedimientos almacenados: mssql v3.3.0
 ## Sin parámetros
 ```js
