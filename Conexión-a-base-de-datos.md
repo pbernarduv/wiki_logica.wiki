@@ -6,7 +6,9 @@ En la actualidad existen dos versiones en uso de esta librería en nuestras comp
 // package.json
 ...
 "dependencies": {
+    ...
     "mssql": "^3.3.0",
+    ...
 },
 ...
 ```
@@ -19,18 +21,23 @@ y la segunda
 // package.json
 ...
 "dependencies": {
+    ...
     "mssql": "^7.1.3",
+    ...
 },
 ...
 ```
 Que corresponde a la última actualización del templateLogica v2.2.3 basado en [Node JS](https://nodejs.org/es/) v 14.17.0.
 
 
+# Problemas de producción...
+Hasta octubre del 2021, las máquinas de lógica de producción contaban con la versión 6.10.3 de Node Js, lo que implicaba que nuestros códigos fuentes no permitían el uso de las mejoras que existen en la actualidad pues no son soportadas, dentro de las mejoras disponibles en l actualidad está el uso de async y await evitando el uso de callbacks, tal como se muestra en la imagen posterior.
 
+![Callbacks](https://github.com/pbernarduv/wiki_logica/blob/master/foto01.png)
 
 Actualmente todo desarrollo debe ser hecho con la versión 14.17.0 de [Node JS](https://nodejs.org/es/), lo que nos permite una mejora en la forma de construir nuestro código a nivel de lógica pues podemos evitar el uso de `callbacks`, esto en ocasiones se convierte en un problema para la visualización y mantención del código. Ahora usando Node v14 podemos mejorar este punto usando `async y await`.
 
-![Callbacks](https://github.com/pbernarduv/wiki_logica/blob/master/foto01.png)
+
 
 
 --------.
