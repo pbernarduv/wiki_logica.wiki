@@ -48,7 +48,7 @@ var reply = require('../../base/utils/reply');
 
 let buscarPersonas = async (request, response) => {
     try {
-        // Conectarse a la base de datos Pregraado.
+        // Conectarse a la base de datos Pregrado.
         let con = await sql.connect(global.config.ds_pregrado);
 
         // Ejecutar el procedimiento almacenado BASE_SELECT_PERSONAS.
@@ -74,7 +74,34 @@ let buscarPersonas = async (request, response) => {
 };
 ```
 ## Con parámetros
+```js
+'use strict'
 
+var sql = require('mssql');
+var reply = require('../../base/utils/reply');
+
+let agregarPersona = async (request, response) => {
+    try {
+        let args = JSON.parse(request.body.arg === undefined ? "{}" : request.body.arg);
+        // Aquí deben ir las valicaciones de los parámetros de entrada al servicio.
+
+        // Conectarse a la base de datos Pregrado.
+        let con = await sql.connect(global.config.ds_pregrado);
+
+        // Ejecutar el procedimiento almacenado BASE_INSERT_PERSONA con los parámetros requeridos.
+        let result = await con.request()
+                            .input('RUT', sql.Int, parseInt(args.rut))
+                            .input('PATERNO', sql.VarChar, args.paterno)
+                            .input('MATERNO', sql.VarChar, args.materno)
+                            .input('NOMBRES', sql.VarChar, args.nombres)
+                            .execute('BASE_INSERT_PERSONA');
+
+        response.json(reply.ok());
+    } catch(e) {
+        response.json(reply.fatal(e));
+    }
+};
+```
 
 # Llamadas a procedimientos almacenados: mssql v7.1.3
 ## Sin parámetros
@@ -86,7 +113,7 @@ var reply = require('../../base/utils/reply');
 
 let buscarPersonas = async (request, response) => {
     try {
-        // Conectarse a la base de datos Pregraado.
+        // Conectarse a la base de datos Pregrado.
         let con = await sql.connect(global.config.ds_pregrado);
 
         // Ejecutar el procedimiento almacenado BASE_SELECT_PERSONAS.
@@ -113,7 +140,35 @@ let buscarPersonas = async (request, response) => {
 ```
 
 ## Con parámetros
+```js
+'use strict'
 
+var sql = require('mssql');
+var reply = require('../../base/utils/reply');
+
+let agregarPersona = async (request, response) => {
+    try {
+        let args = JSON.parse(request.body.arg === undefined ? "{}" : request.body.arg);
+        // Aquí deben ir las valicaciones de los parámetros de entrada al servicio.
+        
+        // Conectarse a la base de datos Pregrado.
+        let con = await sql.connect(global.config.ds_pregrado);
+
+        // Ejecutar el procedimiento almacenado BASE_INSERT_PERSONA con los parámetros requeridos.
+        let result = await con.request()
+                            .input('RUT', sql.Int, parseInt(args.rut))
+                            .input('PATERNO', sql.VarChar, args.paterno)
+                            .input('MATERNO', sql.VarChar, args.materno)
+                            .input('NOMBRES', sql.VarChar, args.nombres)
+                            .execute('BASE_INSERT_PERSONA');
+
+        // Repuesta del servicio donde se puede indicar la cantidad de filas afectadas por el SP (opcional).
+        response.json(reply.ok({'insertado': (result.rowsAffected[0] > 0)}));
+    } catch(e) {
+        response.json(reply.fatal(e));
+    }
+};
+```
 
 
 
