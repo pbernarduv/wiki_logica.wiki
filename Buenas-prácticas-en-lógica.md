@@ -8,16 +8,51 @@ Problemas detectados, la mayoría son lógicas antiguas, pero hay que evitar rep
 
 ### 1. No se dispone de comentarios de que hace cada servicio, lo que muchas veces dificulta saber si el servicio que encontramos nos sirve.
 ### 2. Falta de validación de parámetros.
+### 5. No devolver null como respuesta a un servicio.
+
+```js
+function getAlumno(request, response) {
+    try {
+        var rut = JSON.parse(request.body.arg).rut;
+        var con = new sql.Connection(global.config.ds_pregrado, function (err) {
+            var stmt = new sql.Request(con);
+            stmt.input('RUT_ALUMNO', sql.Int, rut);
+            stmt.execute('PG_DATOS_ALUMNO').then(function (recordset) {
+                if (recordset[0].length != 0) {
+                    for (var i = 0; i < recordset[0].length; i++) {
+                        recordset[0][i]["PATERNO"] = recordset[0][i]["PATERNO"].trim();
+                        recordset[0][i]["MATERNO"] = recordset[0][i]["MATERNO"].trim();
+                        recordset[0][i]["NOMBRES"] = recordset[0][i]["NOMBRES"].trim();
+                        recordset[0][i]["ESTADOCIVIL"] = recordset[0][i]["ESTADOCIVIL"].trim();
+                        recordset[0][i]["CORREO_UV"] = recordset[0][i]["CORREO_UV"].trim();
+                        recordset[0][i]["CORREO"] = recordset[0][i]["CORREO"].trim();
+                    }
+                    response.status(200).json(reply.ok(recordset[0][0]));
+                } else {
+                    response.status(200).json(reply.ok(null));
+                }
+            }).catch(function (err) {
+                response.status(200).json(reply.fatal(err));
+            });
+        });
+        con.on('error', function (err) {
+            response.status(200).json(reply.fatal(err));
+        });
+    } catch (e) {
+        response.status(200).json(reply.fatal(e));
+    }
+}
+```
+
 ### 3. Falta de mapeo de datos devolviendo un simple recordset[0][0].
 ### 4. No se aplica trim a datos de tipo cadena.
-### 5. No devolver null como respuesta a un servicio.
 ### 6. No retornar mensajes de tipo "No encontrado" al no encontrar datos.
 ### 7. Las fechas que sean DATE o DATETIME en BD devolver en formato JSON, no como texto.
 ### 8. Evitar devolver 'SIN INFORMACION' o similar cuando un campo no se encuentre valor.
 ### 9. Evitar devolver recordset[0][0]
+
+
 ### 10. No mezclar peras con manzanas.
-
-
 ```js
 var con = new sql.Connection(global.config.ds_pregrado, function (err) {
     new sql.Request(con)
