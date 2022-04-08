@@ -1,5 +1,5 @@
 Entorno Pato
 
 
-* [Buenas prácticas en lógica](Buenas-practicas-logica)
+* [Buenas prácticas en lógica](Buenas-prácticas-en-logica)
 * [SEDF](sdfd)
