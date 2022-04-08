@@ -8,7 +8,7 @@ Problemas detectados, la mayoría son lógicas antiguas, pero hay que evitar rep
 
 ### 1. No se dispone de comentarios de que hace cada servicio, lo que muchas veces dificulta saber si el servicio que encontramos nos sirve.
 ### 2. Falta de validación de parámetros.
-### 5. No devolver null como respuesta a un servicio.
+### 3. No devolver null como respuesta a un servicio.
 
 ```js
 function getAlumno(request, response) {
@@ -27,9 +27,9 @@ function getAlumno(request, response) {
                         recordset[0][i]["CORREO_UV"] = recordset[0][i]["CORREO_UV"].trim();
                         recordset[0][i]["CORREO"] = recordset[0][i]["CORREO"].trim();
                     }
-                    response.status(200).json(reply.ok(recordset[0][0]));
+                    response.status(200).json(reply.ok(recordset[0][0])); // --> No mapea todos lo campos
                 } else {
-                    response.status(200).json(reply.ok(null));
+                    response.status(200).json(reply.ok(null)); // --> Evitar hacer esto
                 }
             }).catch(function (err) {
                 response.status(200).json(reply.fatal(err));
