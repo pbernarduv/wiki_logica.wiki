@@ -6,16 +6,16 @@ Para ello debemos establecer ciertos criterios de lo que se entenderá como una 
 Problemas detectados, la mayoría son lógicas antiguas, pero hay que evitar replicarlas en las nuevas.
 
 
-No se dispone de comentarios de que hace cada servicio, lo que muchas veces dificulta saber si el servicio que encontramos nos sirve.
-Falta de validación de parámetros.
-Falta de mapeo de datos.
-Aplicar trim a datos de tipo cadena.
-No devolver null como respuesta a un servicio.
-No retornar mensajes de tipo "No encontrado" al no encontrar datos.
-Las fechas que sean DATE o DATETIME en BD devolver en formato JSON, no como texto.
-Evitar devolver 'SIN INFORMACION' o similar cuando un campo no se encuentre valor.
-Evitar devolver recordset[0][0]
-No mezclar peras con manzanas.
+### 1. No se dispone de comentarios de que hace cada servicio, lo que muchas veces dificulta saber si el servicio que encontramos nos sirve.
+### 2. Falta de validación de parámetros.
+### 3. Falta de mapeo de datos devolviendo un simple recordset[0][0].
+### 4. No se aplica trim a datos de tipo cadena.
+### 5. No devolver null como respuesta a un servicio.
+### 6. No retornar mensajes de tipo "No encontrado" al no encontrar datos.
+### 7. Las fechas que sean DATE o DATETIME en BD devolver en formato JSON, no como texto.
+### 8. Evitar devolver 'SIN INFORMACION' o similar cuando un campo no se encuentre valor.
+### 9. Evitar devolver recordset[0][0]
+### 10. No mezclar peras con manzanas.
 
 
 ```js
