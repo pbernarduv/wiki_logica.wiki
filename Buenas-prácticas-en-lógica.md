@@ -212,7 +212,7 @@ let con = new sql.Connection(global.config.ds_gestionInvestigacion, function(err
       concursos.push({
         "codigoConcurso": reg['codigoConcurso'],
         "nombreConcurso": reg['nombreConcurso'],
-        "descripcion": reg['descripcion']!=null || reg['descripcion']== " " ? reg['descripcion'] : "(Sin descripcíon)", // --> Evitar
+        "descripcion": reg['descripcion']!=null ? reg['descripcion'] : "(Sin descripcíon)", // --> Evitar
         "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']): "-", // --> Evitar
         "fechaTermino": reg['fechaTermino']!=null ? reg['fechaTermino']: "-", // --> Evitar
         "codigoFondo": reg['codigoFondo'],
@@ -237,7 +237,7 @@ con.on('error', function(err) {
 
 -- Recomendación.
     // Atributos de tipo string.
-    // "descripcion": reg['descripcion']!=null || reg['descripcion']== " " ? reg['descripcion'] : "(Sin descripcíon)"
+    // "descripcion": reg['descripcion']!=null ? reg['descripcion'] : "(Sin descripcíon)"
     // Primera opción
     "descripcion": reg['descripcion']!=null ? reg['descripcion'].trim() : ""
 
