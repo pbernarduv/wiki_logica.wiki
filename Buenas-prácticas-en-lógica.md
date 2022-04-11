@@ -193,8 +193,8 @@ var con = new sql.Connection(global.config.ds_pregrado, function (err) {
 ```
 
 
-#### 8. Las fechas que sean DATE o DATETIME en BD devolver en formato JSON, no como texto.
-#### 9. Evitar devolver 'SIN INFORMACION' o similar cuando un campo no se encuentre valor.
+#### 8. Evitar devolver 'SIN INFORMACION' o similar cuando un campo no tenga valor.
+#### 9. Devolver en formato JSON las fechas que sean DATE en BD, no como texto.
 
 ```js
 var dateUtils = require('../../base/utils/dateUtils');
