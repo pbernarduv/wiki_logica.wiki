@@ -42,14 +42,98 @@ function getAlumno(request, response) {
         response.status(200).json(reply.fatal(e));
     }
 }
+
+--Respuesta cuando se llama sin parámetros
+{
+    "status": "ERROR",
+    "error": {
+        "type": "FATAL",
+        "level": "MEDIO",
+        "message": {}
+    }
+}
+
+--Repuesta cuando se llama con parámetros
+{
+    "status": "OK",
+    "data": {
+        "RUT_ALUMNO": 18066080,
+        "DV": "1",
+        "PATERNO": "BARAHONA",
+        "MATERNO": "MIRANDA",
+        "NOMBRES": "KARLA NICOLE",
+        "ESTADOCIVIL": "NO INGRESADO",
+        "SEXO": "FEMENINO",
+        "FECHANAC": 19920826,
+        "CORREO_UV": "KARLA.BARAHONA@ALUMNOS.UV.CL",
+        "CORREO": "karla.barahona.miranda@gmail.com",
+        "AÑOINGRESO": "2022",
+        "FONOALUMNO": "0",
+        "CELULARALUMNO": "942035574"
+    }
+}
+
+--Respuesta cuando se llama con un alumno que no existe.
+{
+    "status": "OK"
+}
 ```
 
-### 3. Falta de mapeo de datos devolviendo un simple recordset[0][0].
-### 4. No se aplica trim a datos de tipo cadena.
-### 6. No retornar mensajes de tipo "No encontrado" al no encontrar datos.
-### 7. Las fechas que sean DATE o DATETIME en BD devolver en formato JSON, no como texto.
-### 8. Evitar devolver 'SIN INFORMACION' o similar cuando un campo no se encuentre valor.
-### 9. Evitar devolver recordset[0][0]
+### 4. Falta de mapeo de datos.
+### 5. No se aplica trim a datos de tipo cadena.
+### 6. Evitar devolver recordset[0][0]
+```js
+var con = new sql.Connection(global.config.ds_pregrado, function (err) {
+    new sql.Request(con)
+    .input('cod_programa', sql.Int, args.cod_programa)
+    .input('cod_asignatura', sql.VarChar, args.cod_asignatura)
+    .input('cod_tema', sql.VarChar, args.cod_tema)
+    .input('seccion', sql.Int, args.seccion)
+    .input('rut_acade', sql.Int, args.rut_academico)
+    .input('periodo', sql.Int, args.periodo)
+    .input('semestre', sql.Int, args.semestre)
+    .execute('TR_ASIG_ACADEMICO').then(function (recordsets) {
+        response.json(reply.ok(recordsets[0][0]));
+    })
+    .catch(function (err) {
+        response.json(reply.fatal(err));
+    });
+});
+
+con.on('error', function (err) {
+    response.json(reply.fatal(err));
+});
+
+--Respuesta del servicio
+{
+    "status": "OK",
+    "data": {
+        "cod_programa": 400503104,
+        "carrera": 19088,
+        "nomCarrera": "INGENIERÍA EN NEGOCIOS INTERNACIONALES                                                                                        ",
+        "decreto": "Res.Ex.4308 INI               ",
+        "cod_asignatura": "FFF2278",
+        "cod_tema": "FFF2278",
+        "cod_externo": "INI113         ",
+        "nom_asignatura": "INFORMÁTICA PARA LOS NEGOCIOS                                                                                             ",
+        "tema": "                                                                                                                                    ",
+        "seccion": 3,
+        "per_acade": 2022,
+        "fecha_ini": 20220307,
+        "semestre": 1,
+        "rut_acade": 14409041,
+        "paternoAcade": "RAMOS               ",
+        "maternoAcade": "MAGNA               ",
+        "nombreAcade": "ANDRES                        ",
+        "cierre": 0
+    }
+}
+```
+
+### 7. No retornar mensajes de tipo "No encontrado" al no encontrar datos.
+### 8. Las fechas que sean DATE o DATETIME en BD devolver en formato JSON, no como texto.
+### 9. Evitar devolver 'SIN INFORMACION' o similar cuando un campo no se encuentre valor.
+
 
 
 ### 10. No mezclar peras con manzanas.
