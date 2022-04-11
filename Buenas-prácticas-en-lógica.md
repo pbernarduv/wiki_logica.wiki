@@ -7,9 +7,9 @@ Problemas detectados, la mayoría son lógicas antiguas, pero hay que evitar rep
 
 
 #### 1. No se dispone de comentarios de que hace cada servicio, lo que muchas veces dificulta saber si el servicio que encontramos nos sirve.
-#### 2. Falta de validación de parámetros.
-#### 3. No devolver null como respuesta a un servicio.
-#### 4. No retornar mensajes de tipo "No encontrado" al no encontrar datos.
+#### 2. Validar parámetros de entrada al servicio.
+#### 3. Evitar devolver null como respuesta de un servicio.
+#### 4. Evitar retornar mensajes del tipo "No encontrado" al no encontrar datos.
 
 ```js
 function getAlumno(request, response) {
@@ -45,7 +45,7 @@ function getAlumno(request, response) {
     }
 }
 
---Respuesta cuando se llama sin parámetros
+-- Respuesta cuando se llama sin parámetros.
 {
     "status": "ERROR",
     "error": {
@@ -55,7 +55,7 @@ function getAlumno(request, response) {
     }
 }
 
---Repuesta cuando se llama con parámetros
+-- Repuesta cuando se llama con parámetros.
 {
     "status": "OK",
     "data": {
@@ -75,12 +75,12 @@ function getAlumno(request, response) {
     }
 }
 
---Respuesta cuando se llama con un alumno que no existe.
+-- Respuesta cuando se llama con un alumno que no existe.
 {
     "status": "OK"
 }
 
---Respuesta alternativa
+-- Respuesta alternativa.
 {
     "status": "ERROR",
     "error": {
@@ -90,16 +90,16 @@ function getAlumno(request, response) {
     }
 }
 
---Respuesta esperada cuando no se encuentre información
+-- Respuesta esperada cuando no se encuentre información.
 {
     "status": "OK",
     "data": {} // [] --> En el caso de que el servicio devolviese una lista
 }
 ```
 
-#### 5. Falta de mapeo de datos.
-#### 6. No se aplica trim a datos de tipo cadena.
-#### 7. Evitar devolver recordset[0][0]
+#### 5. Mapear datos.
+#### 6. Aplicar trim a datos de tipo string.
+#### 7. Evitar devolver recordsets[0][0].
 ```js
 var con = new sql.Connection(global.config.ds_pregrado, function (err) {
     new sql.Request(con)
@@ -122,19 +122,19 @@ con.on('error', function (err) {
     response.json(reply.fatal(err));
 });
 
---Respuesta del servicio
+-- Respuesta del servicio.
 {
     "status": "OK",
     "data": {
         "cod_programa": 400503104,
         "carrera": 19088,
-        "nomCarrera": "INGENIERÍA EN NEGOCIOS INTERNACIONALES                                                                                        ",
+        "nomCarrera": "INGENIERÍA EN NEGOCIOS INTERNACIONALES                                                  ",
         "decreto": "Res.Ex.4308 INI               ",
         "cod_asignatura": "FFF2278",
         "cod_tema": "FFF2278",
         "cod_externo": "INI113         ",
-        "nom_asignatura": "INFORMÁTICA PARA LOS NEGOCIOS                                                                                             ",
-        "tema": "                                                                                                                                    ",
+        "nom_asignatura": "INFORMÁTICA PARA LOS NEGOCIOS                                                      ",
+        "tema": "                                                                                             ",
         "seccion": 3,
         "per_acade": 2022,
         "fecha_ini": 20220307,
@@ -148,7 +148,7 @@ con.on('error', function (err) {
 }
 
 
---Servicio esperado
+-- Servicio esperado.
 var asignatura = {};
 
 var con = new sql.Connection(global.config.ds_pregrado, function (err) {
@@ -197,42 +197,69 @@ var con = new sql.Connection(global.config.ds_pregrado, function (err) {
 #### 9. Evitar devolver 'SIN INFORMACION' o similar cuando un campo no se encuentre valor.
 
 ```js
-    var dateUtils = require('../../base/utils/dateUtils');
+var dateUtils = require('../../base/utils/dateUtils');
 
-    ...
-    let con = new sql.Connection(global.config.ds_gestionInvestigacion, function(err) {
-        new sql.Request(con)
-        .execute('GI_SELECT_CONCURSOS').then(function(recordsets) {
-            let concursos = [];
+...
+
+let con = new sql.Connection(global.config.ds_gestionInvestigacion, function(err) {
+    new sql.Request(con)
+    .execute('GI_SELECT_CONCURSOS').then(function(recordsets) {
+        let concursos = [];
                 
-            for (let i=0; i<recordsets[0].length; i++) {
-                let reg = recordsets[0][i];
+        for (let i=0; i<recordsets[0].length; i++) {
+            let reg = recordsets[0][i];
                     
-                concursos.push({
-                    "codigoConcurso": reg['codigoConcurso'],
-                    "nombreConcurso": reg['nombreConcurso'],
-                    "descripcion": reg['descripcion']!=null || reg['descripcion']== " " ? reg['descripcion'] : "(Sin descripcíon)", // --> Evitar
-                    "fechaPostulacion": reg['fechaPostulacion']!=null ? dateUtils.getDateToJSON(reg['fechaPostulacion']) : "-", // --> Evitar
-                    "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']): "-", // --> Evitar
-                    "fechaTermino": reg['fechaTermino']!=null ? dateUtils.getDateToJSON(reg['fechaTermino']): "-", // --> Evitar
-                    "codigoFondo": reg['codigoFondo'],
-                    "nombreFondo": reg['nombreFondo'],
-                    "codigoPrograma": reg['codigoPrograma'],
-                    "nombrePrograma": reg['nombrePrograma'],
-                    "codigoLinea": reg['codigoLinea'],
-                    "nombreLinea": reg['nombreLinea'],
-                    "codigoEstado": reg['codigoEstado']
-                });
-            }
+            concursos.push({
+                "codigoConcurso": reg['codigoConcurso'],
+                "nombreConcurso": reg['nombreConcurso'],
+                "descripcion": reg['descripcion']!=null || reg['descripcion']== " " ? reg['descripcion'] : "(Sin descripcíon)", // --> Evitar
+                "fechaPostulacion": reg['fechaPostulacion']!=null ? dateUtils.getDateToJSON(reg['fechaPostulacion']) : "-", // --> Evitar
+                "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']): "-", // --> Evitar
+                "fechaTermino": reg['fechaTermino']!=null ? reg['fechaTermino']: "-", // --> Evitar
+                "codigoFondo": reg['codigoFondo'],
+                "nombreFondo": reg['nombreFondo'],
+                "codigoPrograma": reg['codigoPrograma'],
+                "nombrePrograma": reg['nombrePrograma'],
+                "codigoLinea": reg['codigoLinea'],
+                "nombreLinea": reg['nombreLinea'],
+                "codigoEstado": reg['codigoEstado']
+            });
+        }
 
-            response.json(reply.ok(concursos));
-        }).catch(function(err) {
-            response.json(reply.fatal(err));
-        });
-    });
-
-    con.on('error', function(err) {
+        response.json(reply.ok(concursos));
+    }).catch(function(err) {
         response.json(reply.fatal(err));
     });
+});
+
+con.on('error', function(err) {
+    response.json(reply.fatal(err));
+});
+
+-- Recomendación.
+    // Atributos de tipo string.
+    // "descripcion": reg['descripcion']!=null || reg['descripcion']== " " ? reg['descripcion'] : "(Sin descripcíon)"
+    // Primera opción
+    "descripcion": reg['descripcion']!=null ? reg['descripcion'].trim() : ""
+
+    //Segunda opción.
+    "descripcion": reg['descripcion']!=null ? reg['descripcion'].trim() : null
+
+
+    // Atributos de tipo date.
+    // "fechaPostulacion": reg['fechaPostulacion']!=null ? dateUtils.getDateToJSON(reg['fechaPostulacion']) : "-"
+    // "fechaTermino": reg['fechaTermino']!=null ? reg['fechaTermino']: "-"
+    // Primera opción
+    "fechaPostulacion": reg['fechaPostulacion']!=null ? dateUtils.getDateToJSON(reg['fechaPostulacion']) : {}
+    "fechaTermino": reg['fechaTermino']!=null ? dateUtils.getDateToJSON(reg['fechaTermino']) : {}
+
+    //Segunda opción.
+    "fechaPostulacion": reg['fechaPostulacion']!=null ? dateUtils.getDateToJSON(reg['fechaPostulacion']) : null
+    "fechaTermino": reg['fechaTermino']!=null ? dateUtils.getDateToJSON(reg['fechaTermino']) : null
+
+
+    // Atributos de tipo número.
+    "numeroConcurso": reg['numeroConcurso']!=null ? reg['numeroConcurso'] : null
+
 ```
 
