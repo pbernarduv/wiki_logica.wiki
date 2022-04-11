@@ -202,33 +202,33 @@ var dateUtils = require('../../base/utils/dateUtils');
 ...
 
 let con = new sql.Connection(global.config.ds_gestionInvestigacion, function(err) {
-    new sql.Request(con)
-    .execute('GI_SELECT_CONCURSOS').then(function(recordsets) {
-        let concursos = [];
-                
-        for (let i=0; i<recordsets[0].length; i++) {
-            let reg = recordsets[0][i];
-                    
-            concursos.push({
-                "codigoConcurso": reg['codigoConcurso'],
-                "nombreConcurso": reg['nombreConcurso'],
-                "descripcion": reg['descripcion']!=null || reg['descripcion']== " " ? reg['descripcion'] : "(Sin descripcíon)", // --> Evitar
-                "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']): "-", // --> Evitar
-                "fechaTermino": reg['fechaTermino']!=null ? reg['fechaTermino']: "-", // --> Evitar
-                "codigoFondo": reg['codigoFondo'],
-                "nombreFondo": reg['nombreFondo'],
-                "codigoPrograma": reg['codigoPrograma'],
-                "nombrePrograma": reg['nombrePrograma'],
-                "codigoLinea": reg['codigoLinea'],
-                "nombreLinea": reg['nombreLinea'],
-                "codigoEstado": reg['codigoEstado']
-            });
-        }
+  new sql.Request(con)
+  .execute('GI_SELECT_CONCURSOS').then(function(recordsets) {
+    let concursos = [];
 
-        response.json(reply.ok(concursos));
-    }).catch(function(err) {
-        response.json(reply.fatal(err));
-    });
+    for (let i=0; i<recordsets[0].length; i++) {
+      let reg = recordsets[0][i];
+
+      concursos.push({
+        "codigoConcurso": reg['codigoConcurso'],
+        "nombreConcurso": reg['nombreConcurso'],
+        "descripcion": reg['descripcion']!=null || reg['descripcion']== " " ? reg['descripcion'] : "(Sin descripcíon)", // --> Evitar
+        "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']): "-", // --> Evitar
+        "fechaTermino": reg['fechaTermino']!=null ? reg['fechaTermino']: "-", // --> Evitar
+        "codigoFondo": reg['codigoFondo'],
+        "nombreFondo": reg['nombreFondo'],
+        "codigoPrograma": reg['codigoPrograma'],
+        "nombrePrograma": reg['nombrePrograma'],
+        "codigoLinea": reg['codigoLinea'],
+        "nombreLinea": reg['nombreLinea'],
+        "codigoEstado": reg['codigoEstado']
+      });
+    }
+
+    response.json(reply.ok(concursos));
+  }).catch(function(err) {
+    response.json(reply.fatal(err));
+  });
 });
 
 con.on('error', function(err) {
