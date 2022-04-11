@@ -1,4 +1,4 @@
-# Reutilización de componentes de lógica
+# Buenas prácticas en componentes de lógica
 Hay que recordar que en el caso de las lógicas estas pueden llegar a ser altamente reutilizadas, por lo que debemos tener presente que un servicio que se construya puede ser usado en algún momento por otra aplicación totalmente distinta a la nuestra, por lo que es importante que el servicio sea pensado y escrito tomando este punto en consideración.
 Para ello debemos establecer ciertos criterios de lo que se entenderá como una buena práctica.
 
@@ -6,9 +6,10 @@ Para ello debemos establecer ciertos criterios de lo que se entenderá como una 
 Problemas detectados, la mayoría son lógicas antiguas, pero hay que evitar replicarlas en las nuevas.
 
 
-### 1. No se dispone de comentarios de que hace cada servicio, lo que muchas veces dificulta saber si el servicio que encontramos nos sirve.
-### 2. Falta de validación de parámetros.
-### 3. No devolver null como respuesta a un servicio.
+#### 1. No se dispone de comentarios de que hace cada servicio, lo que muchas veces dificulta saber si el servicio que encontramos nos sirve.
+#### 2. Falta de validación de parámetros.
+#### 3. No devolver null como respuesta a un servicio.
+#### 4. No retornar mensajes de tipo "No encontrado" al no encontrar datos.
 
 ```js
 function getAlumno(request, response) {
@@ -27,9 +28,10 @@ function getAlumno(request, response) {
                         recordset[0][i]["CORREO_UV"] = recordset[0][i]["CORREO_UV"].trim();
                         recordset[0][i]["CORREO"] = recordset[0][i]["CORREO"].trim();
                     }
-                    response.status(200).json(reply.ok(recordset[0][0])); // --> No mapea todos lo campos
+                    response.status(200).json(reply.ok(recordset[0][0]));
                 } else {
                     response.status(200).json(reply.ok(null)); // --> Evitar hacer esto
+                    // response.json(reply.error("Alumno no encontrado.")); // --> Esto tampoco
                 }
             }).catch(function (err) {
                 response.status(200).json(reply.fatal(err));
@@ -77,11 +79,27 @@ function getAlumno(request, response) {
 {
     "status": "OK"
 }
+
+--Respuesta alternativa
+{
+    "status": "ERROR",
+    "error": {
+        "type": "ERROR",
+        "level": "MEDIO",
+        "message": "Alumno no encontrado."
+    }
+}
+
+--Respuesta esperada cuando no se encuentre información
+{
+    "status": "OK",
+    "data": {} // [] --> En el caso de que el servicio devolviese una lista
+}
 ```
 
-### 4. Falta de mapeo de datos.
-### 5. No se aplica trim a datos de tipo cadena.
-### 6. Evitar devolver recordset[0][0]
+#### 5. Falta de mapeo de datos.
+#### 6. No se aplica trim a datos de tipo cadena.
+#### 7. Evitar devolver recordset[0][0]
 ```js
 var con = new sql.Connection(global.config.ds_pregrado, function (err) {
     new sql.Request(con)
@@ -128,45 +146,45 @@ con.on('error', function (err) {
         "cierre": 0
     }
 }
-```
-
-### 7. No retornar mensajes de tipo "No encontrado" al no encontrar datos.
-### 8. Las fechas que sean DATE o DATETIME en BD devolver en formato JSON, no como texto.
-### 9. Evitar devolver 'SIN INFORMACION' o similar cuando un campo no se encuentre valor.
 
 
+--Servicio esperado
+var asignatura = {};
 
-### 10. No mezclar peras con manzanas.
-```js
 var con = new sql.Connection(global.config.ds_pregrado, function (err) {
     new sql.Request(con)
-    .input('RUT_ALUMNO', sql.Int, parseInt(args.rut_Alumno))
-    .execute('PA_CARRERAS_ALUMNO').then(function (recordsets) {
-        var carreras = [];
-
+    .input('cod_programa', sql.Int, args.cod_programa)
+    .input('cod_asignatura', sql.VarChar, args.cod_asignatura)
+    .input('cod_tema', sql.VarChar, args.cod_tema)
+    .input('seccion', sql.Int, args.seccion)
+    .input('rut_acade', sql.Int, args.rut_academico)
+    .input('periodo', sql.Int, args.periodo)
+    .input('semestre', sql.Int, args.semestre)
+    .execute('TR_ASIG_ACADEMICO').then(function (recordsets) {
         if (recordsets[0].length > 0) {
-            for (var i = 0; i < recordsets[0].length; i++) {
-                var reg = recordsets[0][i];
-
-                var rrss = {
-                    "cod_program": reg['COD_PROGRAMA'],
-                    "facultad": reg['FACULTAD'].trim(),
-                    "campus": reg['CAMPUS'].trim(),
-                    "rut_alumno": reg['RUT_ALUMNO'],
-                    "nombre": reg['NOMBRE'].trim(),
-                    "grado_academico": reg['GRADO_ACADEMICO'],
-                    "num_decreto": reg['NUM_DECRETO'].trim(),
-                    "fecha_ingreso": reg['FECHA_INGRESO'],
-                    "fecha_mat": reg['FECHA_MAT']
-                };
-
-                carreras.push(rrss);
-            }
-
-            response.json(reply.ok(carreras));
-        } else {
-            response.json(reply.ok()); // --> No debe estar esto
+            asignatura = {
+                cod_programa: recordsets[0][0]['cod_programa'],
+                carrera: recordsets[0][0]['carrera'],
+                nomCarrera: recordsets[0][0]['nomCarrera'].trim(),
+                decreto: recordsets[0][0]['decreto'].trim(),
+                cod_asignatura: recordsets[0][0]['cod_asignatura'].trim(),
+                cod_tema: recordsets[0][0]['cod_tema'].trim(),
+                cod_externo: recordsets[0][0]['cod_externo'].trim(),
+                nom_asignatura: recordsets[0][0]['nom_asignatura'].trim(),
+                tema: recordsets[0][0]['tema']!=null ? recordsets[0][0]['tema'].trim() : "",
+                seccion: recordsets[0][0]['seccion'],
+                per_acade: recordsets[0][0]['per_acade'],
+                fecha_ini: recordsets[0][0]['fecha_ini'],
+                semestre: recordsets[0][0]['semestre'],
+                rut_acade: recordsets[0][0]['rut_acade'],
+                paternoAcade: recordsets[0][0]['paternoAcade'].trim(),
+                maternoAcade: recordsets[0][0]['maternoAcade'].trim(),
+                nombreAcade: recordsets[0][0]['nombreAcade'].trim(),
+                cierre: recordsets[0][0]['cierre']
+            };
         }
+
+        response.json(reply.ok(asignatura));
     })
     .catch(function (err) {
         response.json(reply.fatal(err));
@@ -174,32 +192,47 @@ var con = new sql.Connection(global.config.ds_pregrado, function (err) {
 });
 ```
 
-Salida correcta del servicio
+
+#### 8. Las fechas que sean DATE o DATETIME en BD devolver en formato JSON, no como texto.
+#### 9. Evitar devolver 'SIN INFORMACION' o similar cuando un campo no se encuentre valor.
 
 ```js
-...
-        var carreras = [];
+    var dateUtils = require('../../base/utils/dateUtils');
 
-        if (recordsets[0].length > 0) {
-            for (var i = 0; i < recordsets[0].length; i++) {
-                var reg = recordsets[0][i];
-
-                var rrss = {
-                    "cod_program": reg['COD_PROGRAMA'],
-                    "facultad": reg['FACULTAD'].trim(),
-                    "campus": reg['CAMPUS'].trim(),
-                    "rut_alumno": reg['RUT_ALUMNO'],
-                    "nombre": reg['NOMBRE'].trim(),
-                    "grado_academico": reg['GRADO_ACADEMICO'],
-                    "num_decreto": reg['NUM_DECRETO'].trim(),
-                    "fecha_ingreso": reg['FECHA_INGRESO'],
-                    "fecha_mat": reg['FECHA_MAT']
-                };
-
-                carreras.push(rrss);
+    ...
+    let con = new sql.Connection(global.config.ds_gestionInvestigacion, function(err) {
+        new sql.Request(con)
+        .execute('GI_SELECT_CONCURSOS').then(function(recordsets) {
+            let concursos = [];
+                
+            for (let i=0; i<recordsets[0].length; i++) {
+                let reg = recordsets[0][i];
+                    
+                concursos.push({
+                    "codigoConcurso": reg['codigoConcurso'],
+                    "nombreConcurso": reg['nombreConcurso'],
+                    "descripcion": reg['descripcion']!=null || reg['descripcion']== " " ? reg['descripcion'] : "(Sin descripcíon)", // --> Evitar
+                    "fechaPostulacion": reg['fechaPostulacion']!=null ? dateUtils.getDateToJSON(reg['fechaPostulacion']) : "-", // --> Evitar
+                    "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']): "-", // --> Evitar
+                    "fechaTermino": reg['fechaTermino']!=null ? dateUtils.getDateToJSON(reg['fechaTermino']): "-", // --> Evitar
+                    "codigoFondo": reg['codigoFondo'],
+                    "nombreFondo": reg['nombreFondo'],
+                    "codigoPrograma": reg['codigoPrograma'],
+                    "nombrePrograma": reg['nombrePrograma'],
+                    "codigoLinea": reg['codigoLinea'],
+                    "nombreLinea": reg['nombreLinea'],
+                    "codigoEstado": reg['codigoEstado']
+                });
             }
-        }
 
-        response.json(reply.ok(carreras));
-...
+            response.json(reply.ok(concursos));
+        }).catch(function(err) {
+            response.json(reply.fatal(err));
+        });
+    });
+
+    con.on('error', function(err) {
+        response.json(reply.fatal(err));
+    });
 ```
+
