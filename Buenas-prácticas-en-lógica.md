@@ -1,11 +1,11 @@
 # Buenas prácticas en componentes de lógica
-Hay que recordar que en el caso de las lógicas estas pueden llegar a ser altamente reutilizadas, por lo que debemos tener presente que un servicio que se construya puede ser usado en algún momento por otra aplicación totalmente distinta a la nuestra, por lo que es importante que el servicio sea pensado y escrito tomando este punto en consideración.
+Es importante recordar que para el caso de las lógicas éstas son de uso transversal y por lo mismo pueden llegar a ser _**altamente reutilizadas**_, debemos tener presente que un servicio que se construya para una aplicación en particular, puede ser usado en algún momento por cualquier otra totalmente distinta a la nuestra, por lo que hay que tener este punto en consideración cuando el servicio sea pensado y escrito.
 Para ello debemos establecer ciertos criterios de lo que se entenderá como una buena práctica.
 
 
-Se han detectado algunos "vicios" o problemas en el código, si bien la mayoría son en lógicas antiguas, hay que evitar replicarlas en las nuevas (debido al copy/paste), en base a esto se enumeran una serie de buenas prácticas que debemos tener presente al momento de hacer nuestros códigos.
+En base a consultas, inquietudes y problemas por parte del equipo de desarrollo nació la necesidad de revisar algunas situaciones en particular y se detectó algunos "vicios" o comportamientos en el código, si bien la mayoría son en lógicas más bien antiguas, hay que evitar replicar estas costumbres a las nuevas, debido al alto grado de copy/paste que se hace al codificar. En base a esto se enumeran una serie de buenas prácticas que debemos tener presente al momento de hacer nuestros códigos.
 
-No se dispone de comentarios de que hace cada servicio, lo que muchas veces dificulta saber si el servicio que encontramos nos sirve.
+
 
 #### 1. Comentar la funcionalidad del servicio, solo si este aporta al entendimiento del mismo.
 #### 2. Validar parámetros de entrada al servicio.
@@ -215,7 +215,8 @@ let con = new sql.Connection(global.config.ds_gestionInvestigacion, function(err
         "codigoConcurso": reg['codigoConcurso'],
         "nombreConcurso": reg['nombreConcurso'],
         "descripcion": reg['descripcion']!=null ? reg['descripcion'] : "(Sin descripción)", // --> Evitar
-        "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']): "-", // --> Evitar peras con manzanas
+        // No mezclar peras con manzanas
+        "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']): "-", // --> Evitar
         "fechaTermino": reg['fechaTermino']!=null ? reg['fechaTermino']: "-", // --> Evitar
         "codigoFondo": reg['codigoFondo'],
         "nombreFondo": reg['nombreFondo'],
@@ -266,3 +267,25 @@ con.on('error', function(err) {
     "numeroConcurso": reg['numeroConcurso']!=null ? reg['numeroConcurso'] : null
 
 ```
+
+
+#### 10. Mantener mismo nombre de servicio entre router y services.
+```js
+'use strict'
+
+var express = require('express');
+var email = require('../services/email.service');
+
+var router = express.Router();
+
+router.post('/sendMail', email.enviaMailContacto); // --> Evitar
+router.post('/sendMailVariosContactos', email.enviaMailVariosContactos); // --> Evitar
+router.post('/sendMailPostgrado', email.enviaMailPostgrado); // --> Evitar
+router.post('/genericSendEmail', email.genericSendEmail);
+router.post('/sendMailInformativo', email.sendMailInformativo);
+router.post('/sendMailGenerico', email.sendMailGenerico);
+router.post('/sendMailAlumnos', email.sendMailAlumnos);
+
+
+module.exports = router;
+``` 
