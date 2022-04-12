@@ -3,10 +3,11 @@ Hay que recordar que en el caso de las lógicas estas pueden llegar a ser altame
 Para ello debemos establecer ciertos criterios de lo que se entenderá como una buena práctica.
 
 
-Problemas detectados, la mayoría son lógicas antiguas, pero hay que evitar replicarlas en las nuevas.
+Se han detectado algunos "vicios" o problemas en el código, si bien la mayoría son en lógicas antiguas, hay que evitar replicarlas en las nuevas (debido al copy/paste), en base a esto se enumeran una serie de buenas prácticas que debemos tener presente al momento de hacer nuestros códigos.
 
+No se dispone de comentarios de que hace cada servicio, lo que muchas veces dificulta saber si el servicio que encontramos nos sirve.
 
-#### 1. No se dispone de comentarios de que hace cada servicio, lo que muchas veces dificulta saber si el servicio que encontramos nos sirve.
+#### 1. Comentar la funcionalidad del servicio, solo si este aporta al entendimiento del mismo.
 #### 2. Validar parámetros de entrada al servicio.
 #### 3. Evitar devolver null como respuesta de un servicio.
 #### 4. Evitar retornar mensajes del tipo "No encontrado" al no encontrar datos.
@@ -55,7 +56,7 @@ function getAlumno(request, response) {
     }
 }
 
--- Repuesta cuando se llama con parámetros.
+-- Respuesta cuando se llama con parámetros.
 {
     "status": "OK",
     "data": {
@@ -75,7 +76,7 @@ function getAlumno(request, response) {
     }
 }
 
--- Respuesta cuando se llama con un alumno que no existe.
+-- Respuesta cuando se llama con un rut que no existe como alumno.
 {
     "status": "OK"
 }
@@ -93,7 +94,7 @@ function getAlumno(request, response) {
 -- Respuesta esperada cuando no se encuentre información.
 {
     "status": "OK",
-    "data": {} // [] --> En el caso de que el servicio devolviese una lista
+    "data": {} // [] --> En el caso de que el servicio devolviese una lista.
 }
 ```
 
@@ -111,7 +112,8 @@ var con = new sql.Connection(global.config.ds_pregrado, function (err) {
     .input('periodo', sql.Int, args.periodo)
     .input('semestre', sql.Int, args.semestre)
     .execute('TR_ASIG_ACADEMICO').then(function (recordsets) {
-        response.json(reply.ok(recordsets[0][0]));
+        // ¿Qué atributos devuelve el servicio?
+        response.json(reply.ok(recordsets[0][0])); // --> Evitar esto
     })
     .catch(function (err) {
         response.json(reply.fatal(err));
@@ -212,8 +214,8 @@ let con = new sql.Connection(global.config.ds_gestionInvestigacion, function(err
       concursos.push({
         "codigoConcurso": reg['codigoConcurso'],
         "nombreConcurso": reg['nombreConcurso'],
-        "descripcion": reg['descripcion']!=null ? reg['descripcion'] : "(Sin descripcíon)", // --> Evitar
-        "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']): "-", // --> Evitar
+        "descripcion": reg['descripcion']!=null ? reg['descripcion'] : "(Sin descripción)", // --> Evitar
+        "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']): "-", // --> Evitar peras con manzanas
         "fechaTermino": reg['fechaTermino']!=null ? reg['fechaTermino']: "-", // --> Evitar
         "codigoFondo": reg['codigoFondo'],
         "nombreFondo": reg['nombreFondo'],
@@ -235,9 +237,11 @@ con.on('error', function(err) {
     response.json(reply.fatal(err));
 });
 
+
 -- Recomendación.
-    // Atributos de tipo string.
-    // "descripcion": reg['descripcion']!=null ? reg['descripcion'] : "(Sin descripcíon)"
+    * Atributos de tipo string.
+    "descripcion": reg['descripcion']!=null ? reg['descripcion'] : "(Sin descripción)"
+    
     // Primera opción
     "descripcion": reg['descripcion']!=null ? reg['descripcion'].trim() : ""
 
@@ -245,20 +249,20 @@ con.on('error', function(err) {
     "descripcion": reg['descripcion']!=null ? reg['descripcion'].trim() : null
 
 
-    // Atributos de tipo date.
-    // "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']) : "-"
-    // "fechaTermino": reg['fechaTermino']!=null ? reg['fechaTermino']: "-"
+    * Atributos de tipo date.
+    fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']) : "-"
+    fechaTermino": reg['fechaTermino']!=null ? reg['fechaTermino']: "-"
+    
     // Primera opción
-    "fechaPostulacion": reg['fechaPostulacion']!=null ? dateUtils.getDateToJSON(reg['fechaPostulacion']) : {}
+    "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']) : {}
     "fechaTermino": reg['fechaTermino']!=null ? dateUtils.getDateToJSON(reg['fechaTermino']) : {}
 
     //Segunda opción.
-    "fechaPostulacion": reg['fechaPostulacion']!=null ? dateUtils.getDateToJSON(reg['fechaPostulacion']) : null
+    "fechaInicio": reg['fechaInicio']!=null ? dateUtils.getDateToJSON(reg['fechaInicio']) : null
     "fechaTermino": reg['fechaTermino']!=null ? dateUtils.getDateToJSON(reg['fechaTermino']) : null
 
 
-    // Atributos de tipo número.
+    * Atributos de tipo número.
     "numeroConcurso": reg['numeroConcurso']!=null ? reg['numeroConcurso'] : null
 
 ```
-
