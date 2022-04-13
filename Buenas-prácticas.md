@@ -1,9 +1,9 @@
-# Buenas prácticas en componentes de lógica
+# ¿Cuál es el uso un componente de lógica?
 Es importante recordar que para el caso de las lógicas éstas son de uso transversal y por lo mismo pueden llegar a ser _**altamente reutilizadas**_, debemos tener presente que un servicio que se construya para una aplicación en particular, puede ser usado en algún momento por cualquier otra totalmente distinta a la nuestra, por lo que hay que tener este punto en consideración cuando el servicio sea pensado y escrito.
 Para ello debemos establecer ciertos criterios de lo que se entenderá como una buena práctica.
 
 
-En base a consultas, inquietudes y problemas por parte del equipo de desarrollo nació la necesidad de revisar algunas situaciones en particular y se detectó algunos "vicios" o comportamientos en el código, si bien la mayoría son en lógicas más bien antiguas, hay que evitar replicar estas costumbres a las nuevas, debido al alto grado de copy/paste que se hace al codificar. En base a esto se enumeran una serie de buenas prácticas que debemos tener presente al momento de hacer nuestros códigos.
+En base a consultas, inquietudes y problemas por parte del equipo de desarrollo nació la necesidad de revisar algunas situaciones en particular y se detectó algunos "vicios" o comportamientos en el código, si bien la mayoría son en lógicas bastante antiguas, hay que evitar replicar estas costumbres a las nuevas, debido al alto grado de copy/paste que se hace al codificar. En base a esto se enumeran una serie de buenas prácticas que debemos tener presente al momento de hacer nuestros códigos.
 
 
 
